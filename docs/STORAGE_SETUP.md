@@ -105,3 +105,17 @@ Student 3's stream should preserve the producer payload fields in Bronze and app
 - The Hudi smoke tests are a compatibility/configuration test, not production table creation. Student 3 should use the agreed schema and keys when implementing the real Silver/Gold writers.
 - The actual Kafka → Spark Structured Streaming → MinIO Bronze ingestion remains pending until it is run with real Kafka messages.
 - The Hudi 0.15.0 write/read smoke tests for Silver and Gold completed successfully on Student 2's machine. Production Hudi tables and the end-to-end pipeline remain pending.
+
+## Validation Scope and Limitations
+
+The storage smoke tests use synthetic test records, not real NASA C-MAPSS data or Kafka messages.
+
+They validate:
+- MinIO bucket provisioning and object operations.
+- Spark S3A connectivity and JSON write/read.
+- Hudi Silver and Gold table creation, write/read, record-key and precombine behavior.
+- Cleanup of isolated test data.
+
+These tests validate the storage infrastructure independently. They do not prove that the complete Kafka → Spark Structured Streaming → Bronze → Silver → ML → Gold pipeline works with real project data.
+
+End-to-end integration, real dataset processing, checkpoint recovery, and production prediction validation remain separate team integration tasks.
