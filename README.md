@@ -196,3 +196,9 @@ Les autres composants seront intégrés progressivement par les membres du group
 
 **Projet Big Data – Master IISE**  
 **Maintenance Prédictive des Moteurs Aéronautiques**
+
+## 5. Modele ML & Seuils de Sante (Gold Layer)
+- **RMSE Validation interne** (split 80/20 train_FD001) : **17.35 cycles**
+- **RMSE Benchmark officiel** (test_FD001 + RUL_FD001, 100 moteurs) : **17.68 cycles**
+- **Artefact modele Spark** : `s3a://gold/_models/gbt_rul_model/`
+- **Seuils etat_sante** : `<= 20` Critique | `20 < RUL <= 50` A surveiller | `> 50` Normal
