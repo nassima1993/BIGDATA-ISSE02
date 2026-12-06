@@ -4,8 +4,8 @@ docker run --rm --network bigdata-isse02_default ^
   -v "%CD%:/opt/project" ^
   -v isse02_ivy_cache:/tmp/ivy ^
   -w /opt/project ^
-  -e MINIO_ROOT_USER=minioadmin ^
-  -e MINIO_ROOT_PASSWORD=minioadmin123 ^
+  -e MINIO_ROOT_USER=%MINIO_ROOT_USER% ^
+  -e MINIO_ROOT_PASSWORD=%MINIO_ROOT_PASSWORD% ^
   -e MINIO_ENDPOINT=http://minio:9000 ^
   apache/spark:3.5.3 ^
   /opt/spark/bin/spark-submit ^
