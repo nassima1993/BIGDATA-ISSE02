@@ -8,3 +8,15 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# Airflow generated files
+infrastructure/airflow/logs/
+airflow/logs/
+airflow/__pycache__/
+
+# Spark ML generated model files
+src/spark_ml/gbt_rul_model/
+
+# Temporary and system files
+*.log
+*.crc
